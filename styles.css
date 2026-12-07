@@ -1,0 +1,112 @@
+body{
+    font-family: Arial, sans-serif;
+    color: #f5f5f5;
+    background-color: #383838;
+    margin: 0;
+    padding: 0;
+}
+#textinput{
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+#startButton{
+    width: 100px;
+    height: 30px;
+    align-self: flex-end;
+}
+
+#reader{
+    margin: 20px;
+    height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+#wordDisplayContainer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+#wordDisplay{
+    font-size: 100px;
+    margin-bottom: 10px;
+    min-height: 150px;
+    font-family: 'Calibri', sans-serif;
+    display: grid;
+    width: 100%;
+    grid-template-columns: 1fr auto 1fr;
+    white-space: nowrap;
+}
+
+#before { text-align: right; }
+#after  { text-align: left; }
+#focus  { color: #ff5c5c; }
+
+#controls{
+    gap: 10px;
+    margin: 20px;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-self: flex-end;
+    align-items: center;
+}
+button {
+    width: 100px;
+    height: 30px;
+    padding: 5px;
+    border:4px solid #f5f5f5;
+    border-radius: 5px;
+    background-color: #2b2b2b;
+    color: #f5f5f5;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+button:hover {
+    background-color: #4a4a4a;
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+button:active {
+    transform: scale(0.98);
+    box-shadow: none;
+}
+textarea, input {
+    box-sizing: border-box;
+    border: 4px solid #f5f5f5;
+    border-radius: 5px;
+    background-color: #2b2b2b;
+    color: #f5f5f5;
+}
+textarea:focus, input:focus, button:focus {
+    outline: none;
+    border-color: #8ab4f8;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    margin-bottom: 10px;
+    resize: none;
+}
+
+input {
+    width: 80px;
+    height: 30px;
+}
+
+#wpmcontainer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

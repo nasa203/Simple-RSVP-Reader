@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP Reader</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="reader">
+        <div id="wordDisplayContainer">
+            <div id="wordDisplay">
+                <span id="before"></span><span id="focus"></span><span id="after"></span>
+            </div>
+        </div>
+        <div id="controls">
+            <div id="wpmcontainer">
+                <label for="wpmInput">WPM:</label>
+                <input type="number" id="wpmInput" placeholder="WPM" value="400">
+            </div>
+            <button id="pauseButton" onclick="pauseReading()">Pause</button>
+            <button id="resumeButton" onclick="resumeReading()">Resume</button>
+        </div>
+    </div>
+    <div id="textinput">
+        <textarea id="inputText" placeholder="Enter your text here..."></textarea>
+        <button id="startButton" onclick="startReading()">Start</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
