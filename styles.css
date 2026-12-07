@@ -110,3 +110,10 @@ input {
     align-items: center;
     gap: 10px;
 }
+#belowtextinput {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    align-self: flex-end;
+    gap: 10px;
+}

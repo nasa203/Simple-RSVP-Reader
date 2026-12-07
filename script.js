@@ -1,3 +1,5 @@
+pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+
 let maintext = [];
 let i = 0;
 let intervalId = null;
@@ -50,3 +52,36 @@ function resumeReading() {
     play();
     document.getElementById("pauseButton").focus();
 }
+
+
+
+document.getElementById("fileInput").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+    let text = "";
+    const name = file.name.toLowerCase();
+    const buffer = await file.arrayBuffer();
+    if (name.endsWith(".txt")) {
+        text = await file.text();
+    } else if (name.endsWith(".docx")) {
+        const result = await mammoth.extractRawText({ arrayBuffer: buffer });
+        text = result.value;
+    } else if (name.endsWith(".pdf")) {
+        const pdf = await pdfjsLib.getDocument({ data: buffer }).promise;
+        for (let p = 1; p <= pdf.numPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            text += content.items.map(item => item.str).join(" ") + " ";
+        }
+    } else {
+        alert("Unsupported file type. Please upload a .txt, .docx, or .pdf file.");
+        return;
+    }
+    } catch (error) {
+        console.error("Error reading file:", error);
+        alert("An error occurred while reading the file. Please try again.");
+        return;
+    }
+    document.getElementById("inputText").value = text;
+});

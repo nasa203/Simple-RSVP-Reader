@@ -24,8 +24,14 @@
     </div>
     <div id="textinput">
         <textarea id="inputText" placeholder="Enter your text here..."></textarea>
-        <button id="startButton" onclick="startReading()">Start</button>
+        <div id="belowtextinput">
+            <input type="file" id="fileInput" accept=".txt,.pdf,.docx" hidden>
+            <button id="fileButton" type="button" onclick="document.getElementById('fileInput').click()">Choose File</button>
+            <button id="startButton" onclick="startReading()">Start</button>
     </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.13.1/lib/index.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
