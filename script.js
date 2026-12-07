@@ -58,8 +58,8 @@ function resumeReading() {
 document.getElementById("fileInput").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    try {
     let text = "";
+    try {
     const name = file.name.toLowerCase();
     const buffer = await file.arrayBuffer();
     if (name.endsWith(".txt")) {
