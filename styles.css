@@ -40,7 +40,7 @@ body{
     font-size: 100px;
     margin-bottom: 10px;
     min-height: 150px;
-    font-family: 'Calibri', sans-serif;
+    font-family: "JetBrains Mono", monospace;
     display: grid;
     width: 100%;
     grid-template-columns: 1fr auto 1fr;
